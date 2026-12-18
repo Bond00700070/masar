@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1016">
+<meta name="description" content="مَسار — محاكي أتمتة تعليمي بالعربي. ابنِ سير عمل، اربط النودز، وشغّله خطوة بخطوة.">
+<title>مَسار — محاكي أتمتة تعليمي</title>
+<style>
+/* مَسار — محاكي أتمتة تعليمي
+   تصميم وتنفيذ أصلي · Hussein Adam / products00700 */
+
+:root{
+  --bg:#0b1016;
+  --bg-2:#0e151d;
+  --panel:#121a24;
+  --panel-2:#17212d;
+  --panel-3:#1d2937;
+  --line:#23303e;
+  --line-2:#2d3d4f;
+  --text:#e8eef5;
+  --muted:#8fa3b8;
+  --accent:#35d0a5;
+  --accent-dim:rgba(53,208,165,.14);
+  --amber:#f5b544;
+  --danger:#ff6b6b;
+  --violet:#8b7cf6;
+  --blue:#4fa8ff;
+  --pink:#ff7ba9;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --topbar-h:58px;
+  --font:"Segoe UI",Tahoma,"Noto Kufi Arabic","Dubai",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(53,208,165,.10), transparent 60%),
+    radial-gradient(900px 500px at 5% 110%, rgba(139,124,246,.10), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.6;
+  overflow:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+
+/* ============ الشريط العلوي ============ */
+.topbar{
+  height:var(--topbar-h);
+  display:flex;align-items:center;gap:12px;
+  padding:0 14px;
+  background:rgba(18,26,36,.86);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  position:relative;z-index:40;
+}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.logo{display:grid;place-items:center}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:.2px}
+.brand-sub{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+.wf-slot{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.wf-name{
+  flex:1;min-width:0;max-width:340px;
+  background:var(--panel-2);border:1px solid var(--line);
+  border-radius:10px;padding:7px 11px;font-size:14px;font-weight:600;
+}
+.wf-name:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.save-state{font-size:11px;color:var(--muted);white-space:nowrap}
+.save-state.flash{color:var(--accent)}
+.topbar-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+
+.btn{
+  border:1px solid var(--line-2);background:var(--panel-2);
+  border-radius:10px;padding:7px 13px;font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:.16s ease;white-space:nowrap;
+}
+.btn:hover{background:var(--panel-3);border-color:#3b4f66}
+.btn:active{transform:translateY(1px)}
+.btn-run{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#3fe0b2,#26b78d);
+  color:#06231b;border-color:#2fcaa0;font-weight:800;
+}
+.btn-run:hover{filter:brightness(1.06);background:linear-gradient(180deg,#4ae8ba,#2bc296)}
+.btn-run.running{background:linear-gradient(180deg,#ffb35c,#f59b2c);border-color:#f5b544;color:#2b1a02}
+.run-dot{width:9px;height:9px;border-radius:50%;background:#06231b;box-shadow:0 0 0 3px rgba(6,35,27,.18)}
+.btn-soft{background:var(--accent-dim);border-color:rgba(53,208,165,.35);color:#bff5e5}
+.btn-soft:hover{background:rgba(53,208,165,.22)}
+.btn-ghost{background:transparent}
+.btn-tiny{padding:3px 9px;font-size:12px;border-radius:8px}
+.icon-btn{background:transparent;border:0;font-size:17px;cursor:pointer;color:var(--muted);padding:4px 8px;border-radius:8px}
+.icon-btn:hover{background:var(--panel-3);color:var(--text)}
+
+.menu-wrap{position:relative}
+.menu{
+  position:absolute;inset-inline-end:0;top:calc(100% + 8px);
+  min-width:190px;background:var(--panel-2);border:1px solid var(--line-2);
+  border-radius:12px;padding:6px;box-shadow:var(--shadow);z-index:50;
+}
+.menu button{
+  display:block;width:100%;text-align:start;background:transparent;border:0;
+  padding:8px 10px;border-radius:8px;font-size:13.5px;cursor:pointer;
+}
+.menu button:hover{background:var(--panel-3)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 2px}
+
+/* ============ الهيكل ============ */
+.app{
+  display:grid;
+  grid-template-columns:232px 1fr 306px;
+  height:calc(100dvh - var(--topbar-h));
+  min-height:0;
+}
+.panel{
+  background:rgba(18,26,36,.72);
+  display:flex;flex-direction:column;min-height:0;
+  border-inline:1px solid var(--line);
+}
+.panel-palette{grid-column:1}
+.panel-inspector{grid-column:3}
+.panel-head{padding:11px 13px 8px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:.3px;color:#cfe0ee}
+.panel-hint{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+
+/* قائمة النودز */
+.palette{padding:9px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;flex:1}
+.palette-item{
+  display:flex;align-items:center;gap:9px;
+  background:var(--panel-2);border:1px solid var(--line);
+  border-radius:11px;padding:8px 9px;cursor:grab;
+  transition:.15s ease;text-align:start;width:100%;
+}
+.palette-item:hover{border-color:var(--line-2);background:var(--panel-3);transform:translateX(-2px)}
+.palette-item:active{cursor:grabbing}
+.pi-icon{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-size:15px;background:rgba(255,255,255,.05);flex-shrink:0;
+  border:1px solid rgba(255,255,255,.06);
+}
+.pi-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.pi-name{font-size:13px;font-weight:700}
+.pi-desc{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-foot{padding:9px 12px 12px;border-top:1px solid var(--line)}
+.mini-legend{display:flex;gap:10px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.lg-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:4px}
+.lg-start{background:var(--violet)}.lg-mid{background:var(--amber)}.lg-end{background:var(--accent)}
+.credit{margin:8px 0 0;font-size:10px;color:#5f7183;line-height:1.5}
+
+/* ============ المسرح ============ */
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.canvas-wrap{
+  position:relative;flex:1;min-height:0;overflow:hidden;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.075) 1px, transparent 0);
+  background-size:22px 22px;
+  touch-action:none;
+}
+.canvas{
+  position:absolute;top:0;left:0;width:2200px;height:1400px;
+  transform-origin:0 0;
+}
+.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.edges path.edge{
+  fill:none;stroke:#3d5470;stroke-width:2.2;pointer-events:stroke;cursor:pointer;
+  transition:stroke .15s ease;
+}
+.edges path.edge:hover{stroke:var(--accent)}
+.edges path.edge.selected{stroke:var(--amber);stroke-width:3;stroke-dasharray:6 4}
+.edges path.edge.live{stroke:var(--accent);stroke-dasharray:6 6;animation:dash 1s linear infinite}
+.edges path.temp{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 5;pointer-events:none}
+@keyframes dash{to{stroke-dashoffset:-24}}
+
+.nodes-layer{position:absolute;inset:0}
+
+/* النود */
+.node{
+  position:absolute;width:196px;
+  background:var(--panel-2);
+  border:1px solid var(--line-2);
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+  cursor:grab;user-select:none;
+  transition:box-shadow .16s ease,border-color .16s ease,transform .06s linear;
+}
+.node:active{cursor:grabbing}
+.node.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-dim),0 10px 26px rgba(0,0,0,.4)}
+.node.running{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,181,68,.22),0 10px 26px rgba(0,0,0,.45)}
+.node.done{border-color:rgba(53,208,165,.75)}
+.node.stopped{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,107,107,.16)}
+.node-head{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;border-bottom:1px solid var(--line);
+  border-radius:var(--radius) var(--radius) 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),transparent);
+}
+.node-icon{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.node-title{font-size:12.5px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-body{padding:7px 10px 9px;font-size:10.5px;color:var(--muted);line-height:1.45;min-height:34px}
+.node-body b{color:#c7d7e6;font-weight:700}
+.node-badge{
+  font-size:9px;padding:1px 6px;border-radius:20px;background:rgba(255,255,255,.07);
+  color:#a9bccd;white-space:nowrap;
+}
+.node-result{
+  display:none;border-top:1px dashed var(--line);padding:5px 10px;
+  font-size:10px;color:#9fb6c9;
+}
+.node.has-result .node-result{display:block}
+.node-result .ok{color:var(--accent)}
+.node-result .fail{color:var(--danger)}
+
+.port{
+  position:absolute;top:50%;width:15px;height:15px;margin-top:-7.5px;
+  border-radius:50%;background:var(--panel-3);border:2px solid #4b6480;
+  cursor:crosshair;z-index:3;transition:.15s ease;
+}
+.port:hover,.port.hot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+.port-in{right:-9px}
+.port-out{left:-9px}
+.port-label{
+  position:absolute;top:calc(50% + 9px);font-size:8.5px;color:#5f7183;pointer-events:none;white-space:nowrap;
+}
+.port-in .port-label{right:2px}
+.port-out .port-label{left:2px}
+
+.empty-hint{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;padding:20px;
+}
+.empty-card{
+  pointer-events:auto;max-width:420px;text-align:center;
+  background:rgba(18,26,36,.9);border:1px solid var(--line-2);
+  border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);
+}
+.empty-card h3{margin:0 0 6px;font-size:16px}
+.empty-card p{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.zoom-tools{
+  position:absolute;bottom:12px;inset-inline-start:12px;
+  display:flex;gap:4px;background:rgba(18,26,36,.9);
+  border:1px solid var(--line);border-radius:10px;padding:3px;
+}
+.zoom-tools button{
+  background:transparent;border:0;color:#b9cadb;font-size:13px;
+  padding:4px 9px;border-radius:7px;cursor:pointer;
+}
+.zoom-tools button:hover{background:var(--panel-3);color:#fff}
+
+.run-banner{
+  position:absolute;top:12px;inset-inline-start:12px;
+  display:flex;align-items:center;gap:9px;
+  background:rgba(23,33,45,.96);border:1px solid rgba(245,181,68,.5);
+  border-radius:11px;padding:6px 10px;font-size:12px;box-shadow:var(--shadow);
+}
+.spinner{
+  width:13px;height:13px;border-radius:50%;
+  border:2px solid rgba(245,181,68,.3);border-top-color:var(--amber);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ السجل ============ */
+.logbar{
+  border-top:1px solid var(--line);background:rgba(14,21,29,.95);
+  display:flex;flex-direction:column;min-height:0;
+  height:236px;transition:height .2s ease;
+}
+.logbar.collapsed{height:42px}
+.logbar-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 12px;border-bottom:1px solid var(--line);flex-shrink:0;
+}
+.logbar-head h2{margin:0;font-size:12.5px;font-weight:800;color:#cfe0ee}
+.logbar-meta{display:flex;align-items:center;gap:7px}
+.log-summary{font-size:11px;color:var(--muted)}
+.log-list{
+  margin:0;padding:8px 12px 14px;list-style:none;overflow-y:auto;flex:1;
+  display:flex;flex-direction:column;gap:6px;
+}
+.log-empty{color:#5f7183;font-size:12px;padding:6px 2px}
+.log-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;
+  background:var(--panel-2);border:1px solid var(--line);
+  border-radius:10px;padding:7px 9px;font-size:12px;
+}
+.log-item.ok{border-inline-start:3px solid var(--accent)}
+.log-item.stopped{border-inline-start:3px solid var(--danger)}
+.log-item.wait{border-inline-start:3px solid var(--amber)}
+.log-item.error{border-inline-start:3px solid var(--danger)}
+.log-idx{
+  width:19px;height:19px;border-radius:50%;background:var(--panel-3);
+  display:grid;place-items:center;font-size:10px;color:#a9bccd;font-weight:700;
+}
+.log-main{min-width:0}
+.log-node{font-weight:800;font-size:12px}
+.log-msg{color:#a9bccd;font-size:11.5px}
+.log-data{margin-top:5px}
+.log-data summary{cursor:pointer;font-size:11px;color:var(--accent);list-style:none}
+.log-data summary::-webkit-details-marker{display:none}
+.log-data summary::before{content:"▸ ";font-size:10px}
+.log-data[open] summary::before{content:"▾ "}
+.log-data pre{
+  margin:5px 0 0;background:#0c131b;border:1px solid var(--line);
+  border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.55;
+  overflow-x:auto;direction:ltr;text-align:left;color:#b6e8d5;max-height:190px;
+}
+.log-time{font-size:10px;color:#5f7183;white-space:nowrap}
+
+/* ============ الإعدادات ============ */
+.inspector-body{padding:12px;overflow-y:auto;flex:1}
+.inspector-empty{color:var(--muted);font-size:12.5px}
+.insp-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.insp-head .node-icon{width:28px;height:28px;font-size:15px}
+.insp-head h3{margin:0;font-size:14px}
+.insp-type{font-size:10.5px;color:var(--muted)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:#a9bccd;margin-bottom:4px;font-weight:600}
+.field input[type=text],.field input[type=number],.field select,.field textarea{
+  width:100%;background:#0f1720;border:1px solid var(--line-2);
+  border-radius:9px;padding:7px 9px;font-size:12.5px;
+}
+.field textarea{min-height:78px;resize:vertical;line-height:1.6}
+.field textarea.code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  direction:ltr;text-align:left;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)
+}
+.field.invalid input,.field.invalid textarea{border-color:var(--danger)}
+.field .err{color:var(--danger);font-size:10.5px;margin-top:3px;display:none}
+.field.invalid .err{display:block}
+.insp-actions{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.insp-actions .btn{flex:1;justify-content:center;text-align:center}
+.btn-danger{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4);color:#ffb3b3}
+.btn-danger:hover{background:rgba(255,107,107,.2)}
+.insp-last{
+  margin-top:14px;border-top:1px solid var(--line);padding-top:10px;
+}
+.insp-last h4{margin:0 0 6px;font-size:11.5px;color:#a9bccd}
+.insp-last pre{
+  margin:0;background:#0c131b;border:1px solid var(--line);border-radius:8px;
+  padding:7px 9px;font-size:11px;overflow-x:auto;direction:ltr;text-align:left;
+  color:#b6e8d5;max-height:180px;
+}
+
+/* ============ الدروس ============ */
+.drawer-backdrop,.modal-backdrop{
+  position:fixed;inset:0;background:rgba(4,8,12,.6);backdrop-filter:blur(2px);z-index:60;
+}
+.drawer{
+  position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(430px,94vw);
+  background:var(--panel);border-inline-end:1px solid var(--line-2);
+  z-index:70;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  animation:slideIn .18s ease;
+}
+@keyframes slideIn{from{transform:translateX(-16px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+}
+.drawer-head h2{margin:0;font-size:15px}
+.lesson-list{padding:9px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.lesson-chip{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;cursor:pointer;font-size:12.5px;
+}
+.lesson-chip:hover{background:var(--panel-3)}
+.lesson-chip.active{border-color:var(--accent);background:var(--accent-dim)}
+.lesson-chip .lc-num{
+  width:22px;height:22px;border-radius:7px;background:var(--panel-3);
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:#cfe0ee;flex-shrink:0;
+}
+.lesson-chip.done .lc-num{background:var(--accent);color:#06231b}
+.lesson-chip .lc-title{flex:1;font-weight:700}
+.lesson-body{padding:13px 14px 22px;overflow-y:auto;flex:1}
+.lesson-body h3{margin:0 0 4px;font-size:15px}
+.lesson-goal{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+.step-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.step{
+  display:flex;gap:9px;padding:9px 10px;border-radius:11px;
+  background:var(--panel-2);border:1px solid var(--line);font-size:12.5px;
+}
+.step.current{border-color:var(--amber);background:rgba(245,181,68,.07)}
+.step.done{opacity:.72}
+.step.done .st-num{background:var(--accent);color:#06231b;border-color:var(--accent)}
+.st-num{
+  width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-size:10.5px;font-weight:800;flex-shrink:0;color:#a9bccd;
+}
+.st-text{flex:1;min-width:0}
+.st-hint{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.lesson-actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.lesson-actions .btn{flex:1;min-width:110px}
+.lesson-done-note{
+  margin-top:12px;padding:10px 12px;border-radius:11px;
+  background:var(--accent-dim);border:1px solid rgba(53,208,165,.35);
+  font-size:12.5px;color:#bff5e5;
+}
+
+/* ============ المودال والتوست ============ */
+.modal-backdrop{display:grid;place-items:center;padding:18px}
+.modal{
+  background:var(--panel);border:1px solid var(--line-2);border-radius:18px;
+  padding:20px 22px;max-width:430px;box-shadow:var(--shadow);
+}
+.modal h2{margin:0 0 8px;font-size:17px}
+.modal p,.modal li{font-size:12.5px;color:#c1d2e0;line-height:1.75}
+.modal ul{padding-inline-start:18px;margin:6px 0 12px}
+.toast{
+  position:fixed;bottom:20px;inset-inline-start:50%;transform:translate(50%,20px);
+  background:var(--panel-3);border:1px solid var(--line-2);
+  color:#e8eef5;padding:9px 16px;border-radius:11px;font-size:12.5px;
+  opacity:0;pointer-events:none;transition:.22s ease;z-index:90;
+  box-shadow:var(--shadow);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.toast.good{border-color:rgba(53,208,165,.5)}
+.toast.bad{border-color:rgba(255,107,107,.55)}
+
+/* ============ تبويبات الموبايل ============ */
+.mobile-tabs{display:none}
+
+/* ============ استجابة الشاشات ============ */
+@media (max-width:1080px){
+  .app{grid-template-columns:206px 1fr 280px}
+  .node{width:184px}
+}
+
+@media (max-width:900px){
+  :root{--topbar-h:54px}
+  body{overflow:hidden}
+  .topbar{padding:0 10px;gap:8px}
+  .brand-sub{display:none}
+  .brand-name{font-size:17px}
+  .wf-name{max-width:none;font-size:13px;padding:6px 9px}
+  .save-state{display:none}
+  .topbar-actions .btn-soft{padding:7px 10px}
+  .app{
+    grid-template-columns:1fr;
+    height:calc(100dvh - var(--topbar-h) - 58px);
+    position:relative;
+  }
+  .stage{grid-column:1;grid-row:1}
+  .panel{
+    position:fixed;inset-inline:0;bottom:58px;top:auto;
+    height:min(58vh,420px);z-index:45;border-radius:16px 16px 0 0;
+    border:1px solid var(--line-2);border-bottom:0;
+    transform:translateY(110%);transition:transform .22s ease;
+    background:var(--panel);
+  }
+  .panel.open{transform:none;box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+  .panel-palette,.panel-inspector{grid-column:1}
+  .palette{flex-direction:row;flex-wrap:wrap;gap:6px;align-content:flex-start}
+  .palette-item{width:calc(50% - 3px);transform:none}
+  .palette-item:hover{transform:none}
+  .panel-foot{display:none}
+  .mobile-tabs{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    position:fixed;bottom:0;inset-inline:0;height:58px;
+    background:rgba(18,26,36,.98);border-top:1px solid var(--line);
+    z-index:55;padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-tabs button{
+    background:transparent;border:0;color:var(--muted);font-size:11px;
+    font-weight:700;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;cursor:pointer;
+  }
+  .mobile-tabs button.active{color:var(--accent)}
+  .mobile-tabs button::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;
+  }
+  .mobile-tabs button.active::before{opacity:1;width:16px;border-radius:3px}
+  .logbar{height:190px}
+  .logbar.collapsed{height:40px}
+  .canvas-wrap{height:100%}
+  .zoom-tools{bottom:10px;inset-inline-start:10px}
+  .node{width:170px}
+  .node-body{font-size:10px}
+  .node-badge{display:none}
+  .port-label{display:none}
+  .empty-card{padding:16px;max-width:330px}
+  .empty-card h3{font-size:14.5px}
+  .empty-card p{font-size:11.5px}
+  .drawer{width:100vw}
+  .wf-slot{flex:1}
+}
+
+@media (max-width:700px){
+  .wf-slot{display:none}
+  .topbar{justify-content:space-between}
+}
+
+@media (max-width:520px){
+  .topbar-actions .btn-soft span{display:none}
+  .btn{padding:6px 10px;font-size:12.5px}
+  .brand-name{font-size:16px}
+  .logbar{height:172px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1016'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%2335d0a5'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%238b7cf6'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23f5b544'/%3E%3Cpath d='M13 16h4M16 16l5-6M16 16l5 6' stroke='%2335d0a5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="34" height="34">
+        <circle cx="9" cy="16" r="4.2" fill="#35d0a5"/>
+        <circle cx="23" cy="9" r="3" fill="#8b7cf6"/>
+        <circle cx="23" cy="23" r="3" fill="#f5b544"/>
+        <path d="M13 16h4M16 16l5-6M16 16l5 6" stroke="#35d0a5" stroke-width="1.6" fill="none"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">مَسار</span>
+      <span class="brand-sub">Hussein Adam · products00700</span>
+    </span>
+  </div>
+
+  <div class="wf-slot">
+    <label class="sr-only" for="wfName">اسم سير العمل</label>
+    <input id="wfName" class="wf-name" type="text" value="أتمتة بدون عنوان" autocomplete="off">
+    <span class="save-state" id="saveState">محفوظ تلقائيًا</span>
+  </div>
+
+  <div class="topbar-actions">
+    <button id="btnRun" class="btn btn-run" type="button">
+      <span class="run-dot" aria-hidden="true"></span><span id="runLabel">تشغيل</span>
+    </button>
+    <button id="btnLessons" class="btn btn-soft" type="button">الدروس</button>
+    <div class="menu-wrap">
+      <button id="btnMenu" class="btn btn-ghost" type="button" aria-haspopup="true" aria-expanded="false" title="حفظ وتحميل">⋯</button>
+      <div class="menu" id="menu" hidden>
+        <button type="button" data-act="save">حفظ الآن</button>
+        <button type="button" data-act="load">تحميل المحفوظ</button>
+        <button type="button" data-act="rename">إعادة تسمية سير العمل</button>
+        <button type="button" data-act="export">تصدير ملف JSON</button>
+        <button type="button" data-act="import">استيراد ملف JSON</button>
+        <hr>
+        <button type="button" data-act="new">لوحة جديدة</button>
+        <button type="button" data-act="about">عن التطبيق</button>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<main class="app" id="app">
+
+  <!-- قائمة النودز -->
+  <aside class="panel panel-palette" id="panelPalette" aria-label="قائمة النودز">
+    <div class="panel-head">
+      <h2>النودز</h2>
+      <span class="panel-hint">اضغط للإضافة أو اسحب للوحة</span>
+    </div>
+    <div class="palette" id="palette"></div>
+    <div class="panel-foot">
+      <div class="mini-legend">
+        <span><i class="lg-dot lg-start"></i> بداية</span>
+        <span><i class="lg-dot lg-mid"></i> معالجة</span>
+        <span><i class="lg-dot lg-end"></i> إخراج</span>
+      </div>
+      <p class="credit">مَسار · الإصدار ١٫٠<br>Hussein Adam / products00700</p>
+    </div>
+  </aside>
+
+  <!-- المسرح -->
+  <section class="stage" aria-label="لوحة سير العمل">
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas" id="canvas">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
+        <div class="nodes-layer" id="nodesLayer"></div>
+      </div>
+
+      <div class="empty-hint" id="emptyHint">
+        <div class="empty-card">
+          <h3>ابدأ سير عملك الأول</h3>
+          <p>أضف نود <b>Webhook</b> أو <b>Form Trigger</b> من القائمة، ثم اسحب من مخرج النود (الدائرة اليسرى) إلى مدخل النود التالي (الدائرة اليمنى).</p>
+          <div class="empty-actions">
+            <button class="btn btn-soft" type="button" data-empty="webhook">أضف Webhook</button>
+            <button class="btn btn-ghost" type="button" data-empty="lessons">افتح الدروس</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="zoom-tools">
+        <button type="button" id="zoomOut" title="تصغير">−</button>
+        <button type="button" id="zoomFit" title="ملاءمة الشاشة">ملاءمة</button>
+        <button type="button" id="zoomIn" title="تكبير">+</button>
+      </div>
+
+      <div class="run-banner" id="runBanner" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="runBannerText">جارٍ التشغيل…</span>
+        <button type="button" id="btnStop" class="btn btn-tiny">إيقاف</button>
+      </div>
+    </div>
+
+    <!-- سجل الخطوات -->
+    <div class="logbar" id="logbar">
+      <div class="logbar-head">
+        <h2>سجل الخطوات</h2>
+        <div class="logbar-meta">
+          <span id="logSummary" class="log-summary">لم يُشغَّل بعد</span>
+          <button type="button" id="btnClearLog" class="btn btn-tiny">تفريغ</button>
+          <button type="button" id="btnToggleLog" class="btn btn-tiny log-toggle" aria-expanded="true">إخفاء</button>
+        </div>
+      </div>
+      <ol class="log-list" id="logList">
+        <li class="log-empty">شغّل سير العمل لترى هنا كل خطوة والبيانات التي مرّت فيها.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- إعدادات النود -->
+  <aside class="panel panel-inspector" id="panelInspector" aria-label="إعدادات النود">
+    <div class="panel-head">
+      <h2>الإعدادات</h2>
+      <span class="panel-hint" id="inspectorHint">اختر نودًا من اللوحة</span>
+    </div>
+    <div class="inspector-body" id="inspectorBody">
+      <div class="inspector-empty">
+        <p>اضغط على أي نود في اللوحة لتظهر إعداداته هنا.</p>
+        <p class="muted">جرّب: Webhook ← Set ← Email</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- تبويبات الموبايل -->
+  <nav class="mobile-tabs" id="mobileTabs" aria-label="أقسام">
+    <button type="button" data-tab="palette" class="active">النودز</button>
+    <button type="button" data-tab="canvas">اللوحة</button>
+    <button type="button" data-tab="inspector">الإعدادات</button>
+    <button type="button" data-tab="log">السجل</button>
+  </nav>
+</main>
+
+<!-- درج الدروس -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="lessonDrawer" hidden aria-label="الدروس التفاعلية">
+  <div class="drawer-head">
+    <h2>الدروس التفاعلية</h2>
+    <button type="button" class="icon-btn" id="btnCloseLessons" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="lesson-list" id="lessonList"></div>
+  <div class="lesson-body" id="lessonBody"></div>
+</aside>
+
+<!-- عن التطبيق -->
+<div class="modal-backdrop" id="aboutBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">عن مَسار</h2>
+    <p>مَسار محاكي أتمتة تعليمي بالعربي: تبني سير عمل من نودز، تربطها، وتشغّله خطوة بخطوة لتشاهد البيانات وهي تنتقل بينها.</p>
+    <ul>
+      <li>الكود والتصميم أصليان بالكامل.</li>
+      <li>التشغيل محاكاة داخل المتصفح: لا تُرسَل رسائل ولا تُنفَّذ طلبات شبكة حقيقية.</li>
+      <li>يُحفظ سير العمل في متصفحك تلقائيًا، ويمكنك تصديره واستيراده كملف JSON.</li>
+    </ul>
+    <p class="muted">Hussein Adam · products00700</p>
+    <button type="button" class="btn btn-soft" id="btnCloseAbout">إغلاق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* مَسار — محاكي أتمتة تعليمي
+   الكود أصلي بالكامل · Hussein Adam / products00700 */
+
+'use strict';
+
+const STORE_KEY = 'masar.workflow.v1';
+const NODE_W = 196;
+
+const PAYLOAD_DEFAULT = {
+  order_id: 'ORD-1042',
+  name: 'سارة أحمد',
+  email: 'sara@example.com',
+  amount: 250,
+  message: 'أريد تأكيد الطلب'
+};
+
+const TYPE = {
+  webhook: {
+    label: 'Webhook', icon: '⚡', color: '#8b7cf6', group: 'start',
+    desc: 'يستقبل طلبًا من نظام خارجي',
+    params: [
+      { key: 'method', label: 'طريقة الطلب', type: 'select', options: ['POST', 'GET', 'PUT'], def: 'POST' },
+      { key: 'path', label: 'المسار', type: 'text', def: '/webhook/orders' },
+      { key: 'payload', label: 'بيانات الطلب الواردة (JSON)', type: 'json', def: JSON.stringify(PAYLOAD_DEFAULT, null, 2) }
+    ]
+  },
+  form: {
+    label: 'Form Trigger', icon: '📝', color: '#4fa8ff', group: 'start',
+    desc: 'يبدأ عند إرسال نموذج',
+    params: [
+      { key: 'formName', label: 'اسم النموذج', type: 'text', def: 'نموذج الطلب' },
+      { key: 'payload', label: 'بيانات النموذج (JSON)', type: 'json', def: JSON.stringify(PAYLOAD_DEFAULT, null, 2) }
+    ]
+  },
+  http: {
+    label: 'HTTP Request', icon: '🌐', color: '#35d0a5', group: 'mid',
+    desc: 'يستدعي واجهة برمجية',
+    params: [
+      { key: 'method', label: 'الطريقة', type: 'select', options: ['GET', 'POST', 'PUT', 'DELETE'], def: 'POST' },
+      { key: 'url', label: 'الرابط', type: 'text', def: 'https://api.example.com/orders' },
+      { key: 'status', label: 'رمز الاستجابة', type: 'number', def: 200 },
+      { key: 'response', label: 'رد الواجهة (JSON)', type: 'json', def: JSON.stringify({ ok: true, order_id: 'ORD-1042', status: 'مؤكد' }, null, 2) }
+    ]
+  },
+  filter: {
+    label: 'Filter', icon: '🔎', color: '#f5b544', group: 'mid',
+    desc: 'يمرّر البيانات حسب شرط',
+    params: [
+      { key: 'field', label: 'الحقل', type: 'text', def: 'amount', hint: 'اسم الحقل في البيانات، مثل amount' },
+      { key: 'op', label: 'المقارنة', type: 'select', options: ['>', '>=', '=', '!=', '<', 'يحتوي', 'موجود'], def: '>' },
+      { key: 'value', label: 'القيمة', type: 'text', def: '300' }
+    ]
+  },
+  set: {
+    label: 'Set', icon: '🧩', color: '#6ee7a8', group: 'mid',
+    desc: 'يضيف أو يعدّل حقولًا',
+    params: [
+      { key: 'assignments', label: 'الحقول (سطر لكل حقل: الاسم = القيمة)', type: 'textarea', def: 'status = مؤكد\nprocessed = true' }
+    ]
+  },
+  email: {
+    label: 'Email', icon: '✉️', color: '#ff7ba9', group: 'end',
+    desc: 'يرسل بريدًا (محاكاة)',
+    params: [
+      { key: 'to', label: 'إلى', type: 'text', def: '{{email}}' },
+      { key: 'subject', label: 'الموضوع', type: 'text', def: 'تأكيد الطلب {{order_id}}' },
+      { key: 'body', label: 'النص', type: 'textarea', def: 'مرحبًا {{name}}،\nتم تأكيد طلبك رقم {{order_id}} بمبلغ {{amount}} جنيه.' }
+    ]
+  },
+  delay: {
+    label: 'Delay', icon: '⏳', color: '#9aa9bb', group: 'mid',
+    desc: 'ينتظر مدة قبل المتابعة',
+    params: [
+      { key: 'ms', label: 'المدة (مللي ثانية)', type: 'number', def: 800 }
+    ]
+  }
+};
+
+const state = {
+  name: 'أتمتة بدون عنوان',
+  nodes: [],
+  edges: [],
+  selectedNode: null,
+  selectedEdge: null,
+  run: { steps: [], finished: false, running: false },
+  lesson: { index: 0, step: 0, done: [false, false, false] }
+};
+
+const view = { x: 40, y: 40, k: 1 };
+let drag = null;
+let pending = null;
+
+/* ---------- أدوات ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const uid = () => 'n' + Math.random().toString(36).slice(2, 8);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function toast(msg, kind) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (kind ? ' ' + kind : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.className = 'toast'; }, 2600);
+}
+
+function getNode(id) { return state.nodes.find((n) => n.id === id); }
+function nodeHeight(id) {
+  const el = document.querySelector('.node[data-id="' + id + '"]');
+  return el ? el.offsetHeight : 92;
+}
+
+/* ---------- إنشاء النودز ---------- */
+function makeNode(type, x, y) {
+  const spec = TYPE[type];
+  const params = {};
+  spec.params.forEach((p) => { params[p.key] = p.def; });
+  return { id: uid(), type, x: Math.round(x), y: Math.round(y), title: spec.label, params };
+}
+
+function addNode(type, opts) {
+  opts = opts || {};
+  const count = state.nodes.length;
+  let x, y;
+  if (opts.x != null) {
+    x = opts.x; y = opts.y;
+  } else if (window.innerWidth <= 900) {
+    const wrap = $('#canvasWrap');
+    const r = wrap.getBoundingClientRect();
+    const c = screenToCanvas(r.left + r.width / 2, r.top + r.height / 2);
+    const slot = count % 4;
+    x = c.x - NODE_W / 2 - slot * 22;
+    y = c.y - 70 + slot * 108;
+  } else {
+    x = 640 - (count % 4) * 232;
+    y = 90 + Math.floor(count / 4) * 152;
+  }
+  const node = makeNode(type, x, y);
+  state.nodes.push(node);
+  state.selectedNode = node.id;
+  state.selectedEdge = null;
+  renderAll();
+  ensureVisible(node);
+  toast('أُضيف ' + TYPE[type].label);
+  return node;
+}
+
+function ensureVisible(node) {
+  const wrap = $('#canvasWrap');
+  const r = wrap.getBoundingClientRect();
+  const h = nodeHeight(node.id) || 92;
+  const sx = node.x * view.k + view.x;
+  const sy = node.y * view.k + view.y;
+  const ex = (node.x + NODE_W) * view.k + view.x;
+  const ey = (node.y + h) * view.k + view.y;
+  const pad = 18;
+  let dx = 0, dy = 0;
+  if (ex > r.width - pad) dx = (r.width - pad) - ex;
+  if (sx < pad) dx = pad - sx;
+  if (ey > r.height - pad) dy = (r.height - pad) - ey;
+  if (sy < pad) dy = pad - sy;
+  if (dx || dy) { view.x += dx; view.y += dy; applyView(); }
+}
+
+/* ---------- الرسم ---------- */
+function nodeSummary(node) {
+  const p = node.params;
+  switch (node.type) {
+    case 'webhook': return '<b>' + esc(p.method) + '</b> ' + esc(p.path);
+    case 'form': return 'نموذج: <b>' + esc(p.formName) + '</b>';
+    case 'http': return '<b>' + esc(p.method) + '</b> ' + esc(String(p.url).replace(/^https?:\/\//, ''));
+    case 'filter': return '<b>' + esc(p.field) + '</b> ' + esc(p.op) + ' ' + esc(p.value);
+    case 'set': return esc(String(p.assignments).split('\n').filter(Boolean).map((l) => l.split('=')[0].trim()).join('، ') || 'لا حقول');
+    case 'email': return 'إلى <b>' + esc(p.to) + '</b>';
+    case 'delay': return '<b>' + esc(p.ms) + '</b> مللي ثانية';
+    default: return '';
+  }
+}
+
+function renderNodes() {
+  const layer = $('#nodesLayer');
+  layer.innerHTML = state.nodes.map((n) => {
+    const spec = TYPE[n.type];
+    const res = lastStepFor(n.id);
+    let resHtml = '';
+    if (res) {
+      resHtml = '<div class="node-result">' +
+        (res.status === 'stopped' || res.status === 'error'
+          ? '<span class="fail">✕ ' + esc(res.short) + '</span>'
+          : '<span class="ok">✓ ' + esc(res.short) + '</span>') + '</div>';
+    }
+    return '<div class="node' + (state.selectedNode === n.id ? ' selected' : '') +
+      (res ? ' has-result ' + res.status : '') + '" data-id="' + n.id + '" style="left:' + n.x + 'px;top:' + n.y + 'px">' +
+      '<div class="node-head">' +
+      '<span class="node-icon" style="background:' + spec.color + '22;color:' + spec.color + '">' + spec.icon + '</span>' +
+      '<span class="node-title">' + esc(n.title) + '</span>' +
+      '<span class="node-badge">' + spec.label + '</span>' +
+      '</div>' +
+      '<div class="node-body">' + nodeSummary(n) + '</div>' +
+      resHtml +
+      '<div class="port port-in" data-port="in" data-node="' + n.id + '" title="مدخل"><span class="port-label">مدخل</span></div>' +
+      '<div class="port port-out" data-port="out" data-node="' + n.id + '" title="مخرج"><span class="port-label">مخرج</span></div>' +
+      '</div>';
+  }).join('');
+  applyView();
+}
+
+function edgePath(a, b) {
+  const h1 = nodeHeight(a.id), h2 = nodeHeight(b.id);
+  const x1 = a.x, y1 = a.y + h1 / 2;
+  const x2 = b.x + NODE_W, y2 = b.y + h2 / 2;
+  const c = Math.max(46, Math.abs(x1 - x2) * 0.42);
+  return 'M ' + x1 + ' ' + y1 + ' C ' + (x1 - c) + ' ' + y1 + ', ' + (x2 + c) + ' ' + y2 + ', ' + x2 + ' ' + y2;
+}
+
+function renderEdges() {
+  const svg = $('#edges');
+  const paths = state.edges.map((e) => {
+    const a = getNode(e.from), b = getNode(e.to);
+    if (!a || !b) return '';
+    return '<path class="edge' + (state.selectedEdge === e.id ? ' selected' : '') + '" data-id="' + e.id + '" d="' + edgePath(a, b) + '"></path>';
+  }).join('');
+  svg.innerHTML = paths + (pending ? '<path class="temp" id="tempEdge"></path>' : '');
+  if (pending) updateTemp();
+}
+
+function updateTemp() {
+  const el = $('#tempEdge');
+  if (!el || !pending) return;
+  const a = getNode(pending.from);
+  if (!a) return;
+  const h = nodeHeight(a.id);
+  const x1 = a.x, y1 = a.y + h / 2;
+  const c = Math.max(46, Math.abs(x1 - pending.x) * 0.42);
+  el.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' C ' + (x1 - c) + ' ' + y1 + ', ' + (pending.x + c) + ' ' + pending.y + ', ' + pending.x + ' ' + pending.y);
+}
+
+function applyView() {
+  $('#canvas').style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.k + ')';
+}
+
+function renderPalette() {
+  const box = $('#palette');
+  box.innerHTML = Object.keys(TYPE).map((key) => {
+    const t = TYPE[key];
+    return '<button class="palette-item" type="button" draggable="true" data-type="' + key + '">' +
+      '<span class="pi-icon" style="background:' + t.color + '22;color:' + t.color + '">' + t.icon + '</span>' +
+      '<span class="pi-text"><span class="pi-name">' + t.label + '</span><span class="pi-desc">' + t.desc + '</span></span>' +
+      '</button>';
+  }).join('');
+}
+
+function renderAll() {
+  renderNodes();
+  renderEdges();
+  renderInspector();
+  renderLog();
+  updateEmptyHint();
+  save();
+}
+
+/* ---------- لوحة الإعدادات ---------- */
+function renderInspector() {
+  const body = $('#inspectorBody');
+  const hint = $('#inspectorHint');
+  const node = getNode(state.selectedNode);
+  if (!node) {
+    hint.textContent = 'اختر نودًا من اللوحة';
+    body.innerHTML = '<div class="inspector-empty"><p>اضغط على أي نود في اللوحة لتظهر إعداداته هنا.</p>' +
+      '<p class="muted">جرّب: Webhook ← Set ← Email</p></div>';
+    return;
+  }
+  const spec = TYPE[node.type];
+  hint.textContent = spec.label;
+  let html = '<div class="insp-head"><span class="node-icon" style="background:' + spec.color + '22;color:' + spec.color + '">' + spec.icon + '</span>' +
+    '<div><h3>' + esc(node.title) + '</h3><span class="insp-type">' + spec.desc + '</span></div></div>';
+
+  html += '<div class="field"><label for="f-title">اسم النود</label><input id="f-title" type="text" value="' + esc(node.title) + '"></div>';
+
+  spec.params.forEach((p) => {
+    const val = node.params[p.key] == null ? '' : node.params[p.key];
+    const id = 'f-' + p.key;
+    if (p.type === 'select') {
+      html += '<div class="field"><label for="' + id + '">' + p.label + '</label><select id="' + id + '" data-param="' + p.key + '">' +
+        p.options.map((o) => '<option value="' + esc(o) + '"' + (String(val) === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') +
+        '</select></div>';
+    } else if (p.type === 'textarea' || p.type === 'json') {
+      html += '<div class="field"><label for="' + id + '">' + p.label + '</label>' +
+        '<textarea id="' + id + '" data-param="' + p.key + '" class="' + (p.type === 'json' ? 'code' : '') + '">' + esc(val) + '</textarea>' +
+        '<span class="err">صيغة JSON غير صحيحة</span></div>';
+    } else {
+      html += '<div class="field"><label for="' + id + '">' + p.label + '</label>' +
+        '<input id="' + id + '" type="' + (p.type === 'number' ? 'number' : 'text') + '" data-param="' + p.key + '" value="' + esc(val) + '">' +
+        (p.hint ? '<span class="err" style="color:#5f7183;display:block">' + p.hint + '</span>' : '') + '</div>';
+    }
+  });
+
+  html += '<div class="insp-actions"><button class="btn btn-soft" type="button" id="btnRunFrom">شغّل من هنا</button>' +
+    '<button class="btn btn-danger" type="button" id="btnDeleteNode">حذف النود</button></div>';
+
+  const last = lastStepFor(node.id);
+  if (last) {
+    html += '<div class="insp-last"><h4>نتيجة آخر تشغيل</h4><pre>' + esc(JSON.stringify(last.data, null, 2)) + '</pre></div>';
+  }
+  body.innerHTML = html;
+
+  $('#f-title').addEventListener('input', (e) => {
+    node.title = e.target.value || TYPE[node.type].label;
+    renderNodes(); renderEdges(); save();
+  });
+  body.querySelectorAll('[data-param]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const key = input.dataset.param;
+      const spec2 = spec.params.find((p) => p.key === key);
+      let value = input.value;
+      if (spec2.type === 'json') {
+        const field = input.closest('.field');
+        try { JSON.parse(value || '{}'); field.classList.remove('invalid'); }
+        catch (err) { field.classList.add('invalid'); }
+      }
+      node.params[key] = value;
+      renderNodes(); renderEdges(); save();
+      MASAR.checkLesson();
+    });
+  });
+  $('#btnDeleteNode').addEventListener('click', () => deleteNode(node.id));
+  $('#btnRunFrom').addEventListener('click', () => MASAR.run(node.id));
+}
+
+/* ---------- السجل ---------- */
+function lastStepFor(id) {
+  if (!state.run.steps.length) return null;
+  for (let i = state.run.steps.length - 1; i >= 0; i--) {
+    if (state.run.steps[i].nodeId === id) return state.run.steps[i];
+  }
+  return null;
+}
+
+function renderLog() {
+  const list = $('#logList');
+  const summary = $('#logSummary');
+  if (!state.run.steps.length) {
+    list.innerHTML = '<li class="log-empty">شغّل سير العمل لترى هنا كل خطوة والبيانات التي مرّت فيها.</li>';
+    summary.textContent = 'لم يُشغَّل بعد';
+    return;
+  }
+  const ok = state.run.steps.filter((s) => s.status === 'ok').length;
+  const stop = state.run.steps.filter((s) => s.status === 'stopped' || s.status === 'error').length;
+  summary.textContent = ok + ' خطوة ناجحة' + (stop ? ' · ' + stop + ' متوقفة' : '') + (state.run.running ? ' · جارٍ…' : '');
+  list.innerHTML = state.run.steps.map((s, i) => {
+    const t = TYPE[s.type] || { icon: '•', color: '#8fa3b8' };
+    const data = s.data == null ? '' : JSON.stringify(s.data, null, 2);
+    return '<li class="log-item ' + s.status + '">' +
+      '<span class="log-idx">' + (i + 1) + '</span>' +
+      '<div class="log-main"><div class="log-node">' + t.icon + ' ' + esc(s.title) + '</div>' +
+      '<div class="log-msg">' + esc(s.message) + '</div>' +
+      (data ? '<details class="log-data"><summary>البيانات التي مرّت</summary><pre>' + esc(data) + '</pre></details>' : '') +
+      '</div>' +
+      '<span class="log-time">' + (s.time || '') + '</span>' +
+      '</li>';
+  }).join('');
+  list.scrollTop = list.scrollHeight;
+}
+
+function setNodeStatus(id, status) {
+  const el = document.querySelector('.node[data-id="' + id + '"]');
+  if (!el) return;
+  el.classList.remove('running', 'done', 'stopped');
+  if (status === 'running') el.classList.add('running');
+  else if (status === 'ok') el.classList.add('done');
+  else if (status) el.classList.add('stopped');
+}
+
+function updateEmptyHint() {
+  $('#emptyHint').hidden = state.nodes.length > 0;
+}
+
+/* ---------- حفظ وتحميل ---------- */
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ name: state.name, nodes: state.nodes, edges: state.edges, savedAt: Date.now() }));
+    const el = $('#saveState');
+    el.textContent = 'محفوظ ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    el.classList.add('flash');
+    clearTimeout(save._t);
+    save._t = setTimeout(() => el.classList.remove('flash'), 700);
+  } catch (err) { /* التخزين غير متاح */ }
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.nodes)) return false;
+    state.name = data.name || 'أتمتة بدون عنوان';
+    state.nodes = data.nodes;
+    state.edges = data.edges || [];
+    state.selectedNode = null;
+    state.selectedEdge = null;
+    state.run = { steps: [], finished: false, running: false };
+    return true;
+  } catch (err) { return false; }
+}
+
+function exportJson() {
+  const data = { app: 'masar', version: 1, name: state.name, nodes: state.nodes, edges: state.edges };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.name || 'workflow').replace(/[\\/:*?"<>|]/g, '-') + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast('تم تصدير الملف');
+}
+
+function importJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.nodes)) throw new Error('bad');
+      state.name = data.name || 'أتمتة مستوردة';
+      state.nodes = data.nodes;
+      state.edges = data.edges || [];
+      state.selectedNode = null;
+      state.run = { steps: [], finished: false, running: false };
+      $('#wfName').value = state.name;
+      renderAll();
+      fitView();
+      toast('تم استيراد سير العمل', 'good');
+    } catch (err) { toast('الملف غير صالح', 'bad'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- الحذف والتوصيل ---------- */
+function deleteNode(id) {
+  state.nodes = state.nodes.filter((n) => n.id !== id);
+  state.edges = state.edges.filter((e) => e.from !== id && e.to !== id);
+  if (state.selectedNode === id) state.selectedNode = null;
+  renderAll();
+  toast('حُذف النود');
+}
+
+function deleteEdge(id) {
+  state.edges = state.edges.filter((e) => e.id !== id);
+  state.selectedEdge = null;
+  renderAll();
+  toast('حُذفت الوصلة');
+}
+
+function connect(from, to) {
+  if (from === to) { toast('لا يمكن ربط النود بنفسه', 'bad'); return; }
+  if (state.edges.some((e) => e.from === from && e.to === to)) { toast('هذه الوصلة موجودة'); return; }
+  state.edges.push({ id: 'e' + Math.random().toString(36).slice(2, 8), from, to });
+  renderAll();
+  toast('تم التوصيل', 'good');
+  MASAR.checkLesson();
+}
+
+/* ---------- التفاعل مع اللوحة ---------- */
+function screenToCanvas(clientX, clientY) {
+  const r = $('#canvasWrap').getBoundingClientRect();
+  return { x: (clientX - r.left - view.x) / view.k, y: (clientY - r.top - view.y) / view.k };
+}
+
+function bindCanvas() {
+  const wrap = $('#canvasWrap');
+  const layer = $('#nodesLayer');
+
+  layer.addEventListener('pointerdown', (e) => {
+    const port = e.target.closest('.port');
+    if (port) {
+      e.preventDefault(); e.stopPropagation();
+      const nodeId = port.dataset.node;
+      if (port.dataset.port === 'out') {
+        const n = getNode(nodeId);
+        const h = nodeHeight(nodeId);
+        pending = { from: nodeId, x: n.x - 40, y: n.y + h / 2, armed: true };
+        renderEdges();
+      } else if (pending) {
+        connect(pending.from, nodeId);
+        pending = null;
+        renderEdges();
+      }
+      return;
+    }
+    const nodeEl = e.target.closest('.node');
+    if (!nodeEl) return;
+    e.preventDefault();
+    const node = getNode(nodeEl.dataset.id);
+    state.selectedNode = node.id;
+    state.selectedEdge = null;
+    const start = screenToCanvas(e.clientX, e.clientY);
+    drag = { id: node.id, dx: start.x - node.x, dy: start.y - node.y, moved: false };
+    renderInspector();
+    document.querySelectorAll('.node.selected').forEach((el) => el.classList.remove('selected'));
+    nodeEl.classList.add('selected');
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (drag) {
+      const p = screenToCanvas(e.clientX, e.clientY);
+      const node = getNode(drag.id);
+      if (!node) return;
+      node.x = Math.round(clamp(p.x - drag.dx, 0, 2000));
+      node.y = Math.round(clamp(p.y - drag.dy, 0, 1300));
+      drag.moved = true;
+      const el = document.querySelector('.node[data-id="' + drag.id + '"]');
+      if (el) { el.style.left = node.x + 'px'; el.style.top = node.y + 'px'; }
+      renderEdges();
+    } else if (pending) {
+      const p = screenToCanvas(e.clientX, e.clientY);
+      pending.x = p.x; pending.y = p.y;
+      updateTemp();
+    } else if (view.panning) {
+      view.x = view.panStartX + (e.clientX - view.panClientX);
+      view.y = view.panStartY + (e.clientY - view.panClientY);
+      applyView();
+    }
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (drag) {
+      if (drag.moved) { save(); MASAR.checkLesson(); }
+      else if (window.innerWidth <= 900) { setMobileTab('inspector'); }
+      drag = null;
+    }
+    if (pending) {
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const inPort = target && target.closest ? target.closest('.port-in') : null;
+      if (inPort) {
+        connect(pending.from, inPort.dataset.node);
+        pending = null;
+        renderEdges();
+      } else if (!(target && target.closest && target.closest('.port-out'))) {
+        pending = null;
+        renderEdges();
+      }
+    }
+    view.panning = false;
+  });
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.node') || e.target.closest('.zoom-tools') || e.target.closest('.empty-hint')) return;
+    if (e.target.closest('.edge')) return;
+    state.selectedNode = null;
+    state.selectedEdge = null;
+    pending = null;
+    renderInspector(); renderNodes(); renderEdges();
+    view.panning = true;
+    view.panClientX = e.clientX; view.panClientY = e.clientY;
+    view.panStartX = view.x; view.panStartY = view.y;
+  });
+
+  $('#edges').addEventListener('click', (e) => {
+    const path = e.target.closest('path.edge');
+    if (!path) return;
+    const id = path.dataset.id;
+    if (state.selectedEdge === id) { deleteEdge(id); return; }
+    state.selectedEdge = id;
+    state.selectedNode = null;
+    renderNodes(); renderEdges(); renderInspector();
+    toast('تم تحديد الوصلة — اضغط مرة أخرى لحذفها');
+  });
+
+  wrap.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) < 8) return;
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.08 : 0.93);
+  }, { passive: false });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if ((e.key === 'Delete' || e.key === 'Backspace')) {
+      if (state.selectedEdge) { deleteEdge(state.selectedEdge); }
+      else if (state.selectedNode) { deleteNode(state.selectedNode); }
+    }
+    if (e.key === 'Escape') { pending = null; renderEdges(); }
+  });
+}
+
+function zoomAt(clientX, clientY, factor) {
+  const r = $('#canvasWrap').getBoundingClientRect();
+  const k2 = clamp(view.k * factor, 0.35, 1.7);
+  const px = clientX - r.left, py = clientY - r.top;
+  view.x = px - (px - view.x) * (k2 / view.k);
+  view.y = py - (py - view.y) * (k2 / view.k);
+  view.k = k2;
+  applyView();
+}
+
+function fitView() {
+  if (!state.nodes.length) { view.x = 40; view.y = 40; view.k = 1; applyView(); return; }
+  const wrap = $('#canvasWrap');
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  state.nodes.forEach((n) => {
+    const h = nodeHeight(n.id) || 92;
+    minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+    maxX = Math.max(maxX, n.x + NODE_W); maxY = Math.max(maxY, n.y + h);
+  });
+  const pad = 34;
+  const k = clamp(Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY)), 0.25, 1.15);
+  view.k = k;
+  view.x = (W - (maxX - minX) * k) / 2 - minX * k;
+  view.y = (H - (maxY - minY) * k) / 2 - minY * k;
+  applyView();
+}
+
+/* ---------- واجهة عامة ---------- */
+const MASAR = window.MASAR = {
+  state, TYPE, toast, save, renderAll, renderNodes, renderEdges, renderInspector, renderLog,
+  setNodeStatus, addNode, fitView, checkLesson: () => {}, run: () => {},
+  logStep: (step) => { state.run.steps.push(step); renderLog(); }
+};
+
+/* ---------- التشغيل العام ---------- */
+function bindChrome() {
+  $('#wfName').addEventListener('input', (e) => { state.name = e.target.value; save(); });
+
+  $('#btnRun').addEventListener('click', () => {
+    if (state.run.running) { MASAR.stop && MASAR.stop(); return; }
+    MASAR.run();
+  });
+  $('#btnStop').addEventListener('click', () => { MASAR.stop && MASAR.stop(); });
+
+  $('#btnClearLog').addEventListener('click', () => {
+    state.run = { steps: [], finished: false, running: false };
+    renderAll();
+  });
+
+  $('#btnToggleLog').addEventListener('click', (e) => {
+    const bar = $('#logbar');
+    bar.classList.toggle('collapsed');
+    const open = !bar.classList.contains('collapsed');
+    e.target.textContent = open ? 'إخفاء' : 'إظهار';
+    e.target.setAttribute('aria-expanded', String(open));
+  });
+
+  $('#zoomIn').addEventListener('click', () => {
+    const r = $('#canvasWrap').getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.12);
+  });
+  $('#zoomOut').addEventListener('click', () => {
+    const r = $('#canvasWrap').getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 0.89);
+  });
+  $('#zoomFit').addEventListener('click', fitView);
+
+  $('#palette').addEventListener('click', (e) => {
+    const item = e.target.closest('.palette-item');
+    if (!item) return;
+    addNode(item.dataset.type);
+    if (window.innerWidth <= 900) { setMobileTab('canvas'); }
+    MASAR.checkLesson();
+  });
+
+  $('#palette').addEventListener('dragstart', (e) => {
+    const item = e.target.closest('.palette-item');
+    if (item) e.dataTransfer.setData('text/plain', item.dataset.type);
+  });
+  const wrap = $('#canvasWrap');
+  wrap.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('text/plain')) e.preventDefault(); });
+  wrap.addEventListener('drop', (e) => {
+    const type = e.dataTransfer.getData('text/plain');
+    if (!type || !TYPE[type]) return;
+    e.preventDefault();
+    const p = screenToCanvas(e.clientX, e.clientY);
+    addNode(type, { x: p.x - NODE_W / 2, y: p.y - 40 });
+    MASAR.checkLesson();
+  });
+
+  $('#emptyHint').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-empty]');
+    if (!b) return;
+    if (b.dataset.empty === 'lessons') openLessons();
+    else addNode(b.dataset.empty);
+  });
+
+  const menu = $('#menu');
+  $('#btnMenu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    $('#btnMenu').setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', () => { menu.hidden = true; });
+  menu.addEventListener('click', (e) => {
+    const act = e.target.dataset.act;
+    if (!act) return;
+    menu.hidden = true;
+    if (act === 'save') { save(); toast('تم الحفظ في المتصفح', 'good'); }
+    if (act === 'rename') {
+      const v = prompt('اسم سير العمل', state.name);
+      if (v && v.trim()) { state.name = v.trim(); $('#wfName').value = state.name; save(); toast('تم تغيير الاسم'); }
+    }
+    if (act === 'load') {
+      if (load()) { $('#wfName').value = state.name; renderAll(); fitView(); toast('تم تحميل المحفوظ', 'good'); }
+      else toast('لا يوجد محفوظ بعد', 'bad');
+    }
+    if (act === 'export') exportJson();
+    if (act === 'import') $('#fileInput').click();
+    if (act === 'new') {
+      if (!confirm('مسح اللوحة والبدء من جديد؟')) return;
+      state.nodes = []; state.edges = []; state.selectedNode = null; state.selectedEdge = null;
+      state.run = { steps: [], finished: false, running: false };
+      state.name = 'أتمتة بدون عنوان';
+      $('#wfName').value = state.name;
+      renderAll(); fitView(); toast('لوحة جديدة');
+    }
+    if (act === 'about') $('#aboutBackdrop').hidden = false;
+  });
+  $('#fileInput').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importJson(f);
+    e.target.value = '';
+  });
+  $('#btnCloseAbout').addEventListener('click', () => { $('#aboutBackdrop').hidden = true; });
+  $('#aboutBackdrop').addEventListener('click', (e) => { if (e.target.id === 'aboutBackdrop') $('#aboutBackdrop').hidden = true; });
+
+  $('#btnLessons').addEventListener('click', openLessons);
+  $('#btnCloseLessons').addEventListener('click', closeLessons);
+  $('#drawerBackdrop').addEventListener('click', closeLessons);
+
+  document.querySelectorAll('#mobileTabs button').forEach((b) => {
+    b.addEventListener('click', () => setMobileTab(b.dataset.tab));
+  });
+}
+
+function openLessons() {
+  $('#lessonDrawer').hidden = false;
+  $('#drawerBackdrop').hidden = false;
+  if (window.MASAR.renderLessons) window.MASAR.renderLessons();
+}
+function closeLessons() {
+  $('#lessonDrawer').hidden = true;
+  $('#drawerBackdrop').hidden = true;
+}
+
+function setMobileTab(tab) {
+  document.querySelectorAll('#mobileTabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  const pal = $('#panelPalette'), insp = $('#panelInspector'), log = $('#logbar');
+  pal.classList.toggle('open', tab === 'palette');
+  insp.classList.toggle('open', tab === 'inspector');
+  if (window.innerWidth <= 900) {
+    log.style.display = tab === 'log' ? 'flex' : 'none';
+    if (tab === 'log') log.style.position = 'fixed', log.style.insetInline = '0', log.style.bottom = '58px',
+      log.style.height = 'min(58vh,420px)', log.style.zIndex = '45', log.style.borderRadius = '16px 16px 0 0';
+    else { log.style.position = ''; log.style.bottom = ''; log.style.height = ''; log.style.zIndex = ''; log.style.borderRadius = ''; }
+  }
+}
+
+/* ---------- الإقلاع ---------- */
+function boot() {
+  renderPalette();
+  bindCanvas();
+  bindChrome();
+  if (load()) {
+    $('#wfName').value = state.name;
+    renderAll();
+    fitView();
+    toast('تم تحميل سير العمل المحفوظ');
+  } else {
+    renderAll();
+  }
+  if (window.innerWidth <= 900) setMobileTab('canvas');
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) {
+    $('#panelPalette').classList.remove('open');
+    $('#panelInspector').classList.remove('open');
+    $('#logbar').style.display = '';
+  } });
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+<script>
+/* مَسار — محرك المحاكاة
+   ينفّذ سير العمل نود ورا نود ويسجّل كل خطوة والبيانات التي مرّت. */
+
+'use strict';
+
+(function () {
+  const S = () => window.MASAR.state;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const PAUSE = 430;
+
+  function parseJson(str, fallback) {
+    try { return JSON.parse(str); } catch (e) { return fallback; }
+  }
+
+  function getPath(obj, path) {
+    if (obj == null) return undefined;
+    const parts = String(path).split('.').filter(Boolean);
+    let cur = obj;
+    for (const p of parts) {
+      if (cur == null) return undefined;
+      cur = cur[p];
+    }
+    return cur;
+  }
+
+  function fill(str, data) {
+    return String(str == null ? '' : str).replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, key) => {
+      const v = getPath(data, key);
+      if (v === undefined || v === null) return m;
+      return typeof v === 'object' ? JSON.stringify(v) : String(v);
+    });
+  }
+
+  function compare(actual, op, raw) {
+    const numA = Number(actual), numB = Number(raw);
+    const bothNum = !isNaN(numA) && !isNaN(numB) && String(actual).trim() !== '' && String(raw).trim() !== '';
+    switch (op) {
+      case '>': return bothNum && numA > numB;
+      case '>=': return bothNum && numA >= numB;
+      case '<': return bothNum && numA < numB;
+      case '=': return String(actual) === String(raw) || (bothNum && numA === numB);
+      case '!=': return !(String(actual) === String(raw) || (bothNum && numA === numB));
+      case 'يحتوي': return String(actual == null ? '' : actual).includes(String(raw));
+      case 'موجود': return actual !== undefined && actual !== null && String(actual) !== '';
+      default: return false;
+    }
+  }
+
+  function applyAssignments(text, data) {
+    const out = Object.assign({}, data || {});
+    String(text || '').split('\n').forEach((line) => {
+      const idx = line.indexOf('=');
+      if (idx < 0) return;
+      const key = line.slice(0, idx).trim();
+      if (!key) return;
+      let value = line.slice(idx + 1).trim();
+      if (value === 'true') value = true;
+      else if (value === 'false') value = false;
+      else if (value !== '' && !isNaN(Number(value))) value = Number(value);
+      out[key] = typeof value === 'string' ? fill(value, data) : value;
+    });
+    return out;
+  }
+
+  function now() {
+    return new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function abortCheck() {
+    if (S().run.abort) throw new Error('__abort__');
+  }
+
+  async function execute(node, input) {
+    const p = node.params;
+    switch (node.type) {
+      case 'webhook': {
+        const data = parseJson(p.payload, {});
+        return { status: 'ok', data, short: 'تم الاستلام', message: p.method + ' ' + p.path + ' — وصل الطلب' };
+      }
+      case 'form': {
+        const data = parseJson(p.payload, {});
+        return { status: 'ok', data, short: 'تم الإرسال', message: 'أُرسل النموذج «' + p.formName + '»' };
+      }
+      case 'http': {
+        const status = Number(p.status) || 200;
+        const body = parseJson(p.response, {});
+        if (status >= 400) {
+          return { status: 'error', data: body, short: 'فشل الطلب', message: p.method + ' ' + p.url + ' — رمز ' + status + ' (توقف الفرع)' };
+        }
+        return { status: 'ok', data: body, short: 'رمز ' + status, message: p.method + ' ' + p.url + ' — رمز ' + status };
+      }
+      case 'filter': {
+        const actual = getPath(input, p.field);
+        const pass = compare(actual, p.op, p.value);
+        const shown = actual === undefined ? 'غير موجود' : JSON.stringify(actual);
+        return {
+          status: pass ? 'ok' : 'stopped',
+          data: pass ? input : undefined,
+          short: pass ? 'مرّت البيانات' : 'لم تجتز الشرط',
+          message: (pass ? 'تحقق الشرط: ' : 'لم يتحقق الشرط: ') + p.field + ' ' + p.op + ' ' + p.value + ' (القيمة: ' + shown + ')'
+        };
+      }
+      case 'set': {
+        const data = applyAssignments(p.assignments, input);
+        const keys = Object.keys(data).filter((k) => !(input && k in input));
+        return { status: 'ok', data, short: keys.length ? 'أضاف ' + keys.length + ' حقل' : 'حقول محدّثة', message: 'عُدّلت الحقول: ' + (keys.join('، ') || 'قيم موجودة') };
+      }
+      case 'email': {
+        const to = fill(p.to, input);
+        const subject = fill(p.subject, input);
+        const body = fill(p.body, input);
+        if (!to || to.indexOf('{{') >= 0) {
+          return { status: 'error', data: input, short: 'لا يوجد عنوان', message: 'تعذّر تحديد بريد المرسل إليه (تحقق من حقل «إلى»)' };
+        }
+        return {
+          status: 'ok',
+          data: Object.assign({}, input, { email_sent: true, email_to: to, email_subject: subject, email_preview: body.slice(0, 120) }),
+          short: 'إلى ' + to,
+          message: 'أُرسل بريد (محاكاة) إلى ' + to + ' — الموضوع: ' + subject
+        };
+      }
+      case 'delay': {
+        const ms = Math.min(Number(p.ms) || 800, 1600);
+        await sleep(ms);
+        abortCheck();
+        return { status: 'ok', data: input, short: 'انتظار ' + ms + 'م', message: 'انتظر ' + ms + ' مللي ثانية ثم تابع' };
+      }
+      default:
+        return { status: 'error', data: input, short: 'نوع غير معروف', message: 'نوع نود غير مدعوم' };
+    }
+  }
+
+  async function run(fromId) {
+    const st = S();
+    if (st.run.running) return;
+    if (!st.nodes.length) { window.MASAR.toast('أضف نودًا أولًا', 'bad'); return; }
+
+    st.run = { steps: [], finished: false, running: true, abort: false };
+    window.MASAR.renderLog();
+    window.MASAR.renderNodes();
+    setBanner(true);
+    document.getElementById('runLabel').textContent = 'إيقاف';
+    document.getElementById('btnRun').classList.add('running');
+
+    const byId = (id) => st.nodes.find((n) => n.id === id);
+    const incoming = (id) => st.edges.filter((e) => e.to === id);
+    const outgoing = (id) => st.edges.filter((e) => e.from === id);
+
+    let starts;
+    if (fromId) {
+      starts = [fromId];
+    } else {
+      starts = st.nodes.filter((n) => (n.type === 'webhook' || n.type === 'form') && incoming(n.id).length === 0).map((n) => n.id);
+      if (!starts.length) starts = st.nodes.filter((n) => incoming(n.id).length === 0).map((n) => n.id);
+    }
+
+    if (!starts.length) {
+      window.MASAR.logStep({
+        nodeId: null, title: 'تشغيل', type: 'webhook', status: 'error',
+        message: 'لا يوجد نود بداية. كل النودز مرتبطة بمداخل؛ ابدأ من Webhook أو Form Trigger بلا مدخل.',
+        data: null, short: 'لا بداية', time: now()
+      });
+      finish();
+      return;
+    }
+
+    const queue = starts.slice();
+    const visited = new Set();
+
+    try {
+      while (queue.length) {
+        abortCheck();
+        const id = queue.shift();
+        if (visited.has(id)) continue;
+        visited.add(id);
+        const node = byId(id);
+        if (!node) continue;
+
+        // اجمع بيانات المدخل من النود السابق
+        const parents = incoming(id).map((e) => visited.has(e.from) ? byId(e.from) : null).filter(Boolean);
+        let input;
+        if (parents.length) {
+          const last = window.MASAR.state.run.steps.slice().reverse().find((s) => s.nodeId === parents[0].id);
+          input = last && last.data !== undefined ? last.data : {};
+        } else {
+          input = {};
+        }
+
+        window.MASAR.setNodeStatus(id, 'running');
+        await sleep(PAUSE);
+        abortCheck();
+
+        let result;
+        try {
+          result = await execute(node, input);
+        } catch (err) {
+          if (err.message === '__abort__') throw err;
+          result = { status: 'error', data: input, short: 'خطأ', message: 'تعذّر تنفيذ النود: ' + err.message };
+        }
+
+        window.MASAR.logStep({
+          nodeId: id, title: node.title, type: node.type,
+          status: result.status, message: result.message,
+          data: result.data === undefined ? null : result.data,
+          short: result.short, time: now()
+        });
+        window.MASAR.setNodeStatus(id, result.status === 'ok' ? 'ok' : result.status);
+
+        if (result.status === 'ok') {
+          outgoing(id).forEach((e) => queue.push(e.to));
+        }
+      }
+
+      const okCount = st.run.steps.filter((s) => s.status === 'ok').length;
+      const stopCount = st.run.steps.filter((s) => s.status !== 'ok').length;
+      window.MASAR.toast('انتهى التشغيل: ' + okCount + ' خطوة ناجحة' + (stopCount ? ' و' + stopCount + ' متوقفة' : ''), stopCount ? 'bad' : 'good');
+    } catch (err) {
+      if (err.message === '__abort__') {
+        window.MASAR.logStep({
+          nodeId: null, title: 'إيقاف', type: 'delay', status: 'error',
+          message: 'أوقفت التشغيل يدويًا', data: null, short: 'إيقاف', time: now()
+        });
+      }
+    } finally {
+      finish();
+    }
+
+    function finish() {
+      st.run.running = false;
+      st.run.finished = true;
+      setBanner(false);
+      document.getElementById('runLabel').textContent = 'تشغيل';
+      document.getElementById('btnRun').classList.remove('running');
+      window.MASAR.renderLog();
+      window.MASAR.checkLesson();
+    }
+  }
+
+  function setBanner(on) {
+    const b = document.getElementById('runBanner');
+    b.hidden = !on;
+    document.getElementById('runBannerText').textContent = 'جارٍ التشغيل…';
+  }
+
+  window.MASAR.run = run;
+  window.MASAR.stop = function () {
+    if (S().run.running) {
+      S().run.abort = true;
+      window.MASAR.toast('سيتم الإيقاف بعد الخطوة الحالية');
+    }
+  };
+})();
+
+</script>
+<script>
+/* مَسار — الدروس التفاعلية
+   ثلاثة دروس موجّهة تتحقق من خطوات المستخدم على اللوحة. */
+
+'use strict';
+
+(function () {
+  const LKEY = 'masar.lessons.v1';
+  const S = () => window.MASAR.state;
+
+  const helpers = {
+    has(type) { return S().nodes.some((n) => n.type === type); },
+    node(type) { return S().nodes.find((n) => n.type === type); },
+    linked(a, b) {
+      return S().edges.some((e) => {
+        const x = S().nodes.find((n) => n.id === e.from);
+        const y = S().nodes.find((n) => n.id === e.to);
+        return x && y && x.type === a && y.type === b;
+      });
+    },
+    ranOk() {
+      const r = S().run;
+      return r.finished && r.steps.length > 0 && r.steps.every((s) => s.status === 'ok');
+    },
+    ran() { return S().run.finished && S().run.steps.length > 0; },
+    stopped() { return S().run.steps.some((s) => s.status === 'stopped'); },
+    filterCfg(field, op, value) {
+      const f = helpers.node('filter');
+      return !!f && f.params.field === field && f.params.op === op && String(f.params.value) === String(value);
+    },
+    setHas(key) {
+      const s = helpers.node('set');
+      return !!s && String(s.params.assignments).split('\n').some((l) => l.split('=')[0].trim() === key);
+    }
+  };
+
+  const LESSONS = [
+    {
+      title: 'أول أتمتة: ويب هوك ← تنسيق ← بريد',
+      goal: 'ستبني سير عمل يستقبل طلبًا، يضيف عليه حقل حالة، ثم يرسل بريد تأكيد — وتشغّله خطوة بخطوة.',
+      steps: [
+        { text: 'أضف نود Webhook من قائمة النودز.', hint: 'اضغط Webhook في القائمة اليمنى (أو في تبويب النودز على الموبايل).', check: () => helpers.has('webhook') },
+        { text: 'أضف نود Set واكتب في حقوله: status = مؤكد', hint: 'افتح إعدادات Set واكتب سطرًا: status = مؤكد', check: () => helpers.has('set') && helpers.setHas('status') },
+        { text: 'وصّل مخرج Webhook بمدخل Set.', hint: 'اسحب من الدائرة اليسرى في Webhook إلى الدائرة اليمنى في Set.', check: () => helpers.linked('webhook', 'set') },
+        { text: 'أضف نود Email ووصّله من Set.', hint: 'بعد إضافة Email، اسحب من مخرج Set إلى مدخل Email.', check: () => helpers.linked('set', 'email') },
+        { text: 'اضغط «تشغيل» وشاهد سجل الخطوات.', hint: 'زر التشغيل في الأعلى. افتح «البيانات التي مرّت» في كل خطوة.', check: () => helpers.ranOk() }
+      ]
+    },
+    {
+      title: 'التصفية: Filter يوقف ما لا يستحق',
+      goal: 'ستستخدم Form Trigger مع Filter لتمرير الطلبات الكبيرة فقط، وتشاهد كيف يتوقف الفرع عند الشرط.',
+      steps: [
+        { text: 'ابدأ بلوحة فيها Form Trigger (استخدم زر «لوحة جديدة» بالأسفل).', hint: 'لوحة جديدة تمسح النودز. ثم أضف Form Trigger.', check: () => helpers.has('form') },
+        { text: 'أضف Filter واضبطه: الحقل amount، المقارنة >، القيمة 300', hint: 'القيمة الافتراضية للبيانات 250، لذلك لن تجتاز الشرط — وهذا هو الدرس.', check: () => helpers.filterCfg('amount', '>', '300') },
+        { text: 'وصّل مخرج Form Trigger بمدخل Filter.', hint: 'اسحب من المخرج إلى المدخل.', check: () => helpers.linked('form', 'filter') },
+        { text: 'أضف Email ووصّله من Filter.', hint: 'الفرع الذي لا يجتاز الشرط لن يصل إلى البريد.', check: () => helpers.linked('filter', 'email') },
+        { text: 'شغّل، وتأكد أن السجل يوضح توقف البيانات عند Filter.', hint: 'سترى خطوة Filter بحالة متوقفة ورسالة الشرط.', check: () => helpers.ran() && helpers.stopped() }
+      ]
+    },
+    {
+      title: 'طلب HTTP ثم انتظار ثم تنسيق',
+      goal: 'ستستدعي واجهة برمجية (محاكاة)، تنتظر قليلًا، ثم تنسّق الرد قبل حفظه.',
+      steps: [
+        { text: 'أضف نود Webhook (أو استخدم الموجود).', hint: 'لوحة جديدة إن أردت البدء نظيفًا.', check: () => helpers.has('webhook') },
+        { text: 'أضف HTTP Request ووصّله من Webhook.', hint: 'غيّر الرابط ورمز الاستجابة من الإعدادات وجرّب 500 لترى الفشل.', check: () => helpers.has('http') && helpers.linked('webhook', 'http') },
+        { text: 'أضف Delay ووصّله من HTTP Request.', hint: 'المدة بالمللي ثانية، والحد الأقصى في المحاكاة 1600.', check: () => helpers.linked('http', 'delay') },
+        { text: 'أضف Set ووصّله من Delay، واكتب: source = api', hint: 'أضف سطرًا داخل Set: source = api', check: () => helpers.linked('delay', 'set') && helpers.setHas('source') },
+        { text: 'شغّل وتأكد أن كل الخطوات ناجحة.', hint: 'راقب ترتيب الخطوات في السجل.', check: () => helpers.ranOk() }
+      ]
+    }
+  ];
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(LKEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p && typeof p.index === 'number' && Array.isArray(p.done)) {
+        S().lesson.index = Math.min(p.index, LESSONS.length - 1);
+        S().lesson.step = p.step || 0;
+        S().lesson.done = LESSONS.map((_, i) => !!p.done[i]);
+      }
+    } catch (e) { /* تجاهل */ }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(LKEY, JSON.stringify(S().lesson)); } catch (e) { /* تجاهل */ }
+  }
+
+  function renderLessons() {
+    const st = S();
+    const list = document.getElementById('lessonList');
+    list.innerHTML = LESSONS.map((l, i) =>
+      '<button type="button" class="lesson-chip' + (st.lesson.index === i ? ' active' : '') + (st.lesson.done[i] ? ' done' : '') + '" data-lesson="' + i + '">' +
+      '<span class="lc-num">' + (st.lesson.done[i] ? '✓' : i + 1) + '</span>' +
+      '<span class="lc-title">' + l.title + '</span>' +
+      '</button>'
+    ).join('');
+    list.querySelectorAll('[data-lesson]').forEach((b) => {
+      b.addEventListener('click', () => {
+        st.lesson.index = Number(b.dataset.lesson);
+        st.lesson.step = st.lesson.done[st.lesson.index] ? LESSONS[st.lesson.index].steps.length : st.lesson.step;
+        renderLessons(); saveProgress();
+      });
+    });
+    renderLessonBody();
+  }
+
+  function renderLessonBody() {
+    const st = S();
+    const l = LESSONS[st.lesson.index];
+    const body = document.getElementById('lessonBody');
+    const doneAll = st.lesson.done[st.lesson.index];
+    const cur = Math.min(st.lesson.step, l.steps.length);
+    const stepsHtml = l.steps.map((s, i) => {
+      const isDone = i < cur || doneAll;
+      const isCur = i === cur && !doneAll;
+      return '<li class="step' + (isCur ? ' current' : '') + (isDone ? ' done' : '') + '">' +
+        '<span class="st-num">' + (isDone ? '✓' : i + 1) + '</span>' +
+        '<span class="st-text">' + s.text + (isCur ? '<span class="st-hint">' + s.hint + '</span>' : '') + '</span>' +
+        '</li>';
+    }).join('');
+
+    body.innerHTML =
+      '<h3>' + l.title + '</h3>' +
+      '<p class="lesson-goal">' + l.goal + '</p>' +
+      '<ol class="step-list">' + stepsHtml + '</ol>' +
+      (doneAll ? '<div class="lesson-done-note">أكملت هذا الدرس ✓ جرّب الدرس التالي أو عدّل سير العمل كما تحب.</div>' : '') +
+      '<div class="lesson-actions">' +
+      '<button type="button" class="btn btn-soft" data-l="reset">لوحة جديدة</button>' +
+      '<button type="button" class="btn btn-ghost" data-l="skip">تخطي الخطوة</button>' +
+      (doneAll && st.lesson.index < LESSONS.length - 1 ? '<button type="button" class="btn btn-soft" data-l="next">الدرس التالي</button>' : '') +
+      '</div>';
+
+    body.querySelectorAll('[data-l]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const act = b.dataset.l;
+        if (act === 'reset') {
+          const st2 = S();
+          st2.nodes = []; st2.edges = []; st2.selectedNode = null; st2.selectedEdge = null;
+          st2.run = { steps: [], finished: false, running: false };
+          window.MASAR.renderAll();
+          window.MASAR.toast('لوحة جديدة — ابدأ الدرس');
+        }
+        if (act === 'skip') { advance(true); }
+        if (act === 'next') { st.lesson.index += 1; st.lesson.step = 0; renderLessons(); saveProgress(); }
+      });
+    });
+  }
+
+  function advance(skipped) {
+    const st = S();
+    const l = LESSONS[st.lesson.index];
+    if (st.lesson.done[st.lesson.index]) return;
+    st.lesson.step += 1;
+    if (st.lesson.step >= l.steps.length) {
+      st.lesson.done[st.lesson.index] = true;
+      window.MASAR.toast('أكملت الدرس: ' + l.title, 'good');
+    } else if (!skipped) {
+      window.MASAR.toast('✓ خطوة صحيحة');
+    }
+    saveProgress();
+    renderLessons();
+  }
+
+  function checkLesson() {
+    const st = S();
+    const l = LESSONS[st.lesson.index];
+    if (!l || st.lesson.done[st.lesson.index]) return;
+    const step = l.steps[st.lesson.step];
+    if (!step) return;
+    let ok = false;
+    try { ok = !!step.check(); } catch (e) { ok = false; }
+    if (ok) advance(false);
+    else renderLessonBody();
+  }
+
+  window.MASAR.LESSONS = LESSONS;
+  window.MASAR.renderLessons = renderLessons;
+  window.MASAR.checkLesson = checkLesson;
+  window.MASAR.helpers = helpers;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadProgress();
+    renderLessons();
+  });
+})();
+
+</script>
+</body>
+</html>
